@@ -64,11 +64,11 @@ const channels = [
 .contact__in { position: relative; z-index: 1; }
 
 .contact__h {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(2.6rem, 8vw, 5.2rem);
-  line-height: .96;
-  letter-spacing: -.035em;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.5rem, 7.6vw, 4.9rem);
+  line-height: 1;
+  letter-spacing: -.04em;
 }
 
 .channels {

@@ -112,9 +112,9 @@ defineProps({
 .card__year::before { content: '·'; margin-right: 10px; color: var(--line-strong); }
 
 .card__name {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -.02em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -.025em;
   line-height: 1.1;
   font-size: clamp(1.35rem, 2.6vw, 1.95rem);
 }
@@ -195,8 +195,8 @@ defineProps({
 .card__metric { text-align: right; line-height: 1.15; }
 .card__metric strong {
   display: block;
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 800;
   font-size: 1.5rem;
   color: var(--c);
 }

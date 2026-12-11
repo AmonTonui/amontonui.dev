@@ -14,20 +14,20 @@ export const person = {
   github: 'https://github.com/AmonTonui',
   linkedin: 'https://linkedin.com/in/amon-tonui-82ba85294',
   resumeUrl: '/Amon-Tonui-Resume.pdf',
-  availability: 'Full-Stack Engineer at Haven Ecosystems · open to new opportunities',
+  availability: 'Full-Stack Engineer in Calgary · open to new opportunities',
 }
 
 // Hero strip. Commit counts are verified against the GitHub API.
 export const stats = [
   { value: '3', label: 'engineering roles', detail: 'full-stack, AI, business intelligence' },
-  { value: '1st', label: 'Class Honours, BSc CS', detail: 'Aston University' },
+  { value: 'BSc', label: 'Computer Science (Hons)', detail: 'Aston University' },
   { value: '14', label: 'commits on Pizza Co.', detail: 'owner of the order app' },
   { value: '26', label: 'commits on the SOM thesis', detail: 'sole author' },
 ]
 
 export const about = [
   `I came into software from the data side, and I still work that way: start from the evidence, build the smallest thing that proves the idea, then make it production-grade.`,
-  `At Haven Ecosystems I design the backend for a privacy-first signal routing platform — schema from conceptual ERD through physical DDL, a cross-pollination rules engine, and encrypted document storage I rebuilt on S3 after a security review turned up holes in the proposed integration. Before that I built a RAG customer assistant on Llama 3 for Lemmer Spray Systems, and automated clinical reporting workflows for healthcare clients in Nairobi.`,
+  `I currently design the backend for a privacy-first signal routing platform — schema from conceptual ERD through physical DDL, a cross-pollination rules engine, and encrypted document storage I rebuilt on S3 after a security review turned up holes in the proposed integration. Before that I built a RAG customer assistant on Llama 3 for Lemmer Spray Systems, and automated clinical reporting workflows for healthcare clients in Nairobi.`,
   `My undergraduate thesis used Self-Organizing Maps to explain UK voting behaviour from census demographics — an interpretable model chosen deliberately over a black box. The lattice behind this page is that map.`,
 ]
 
@@ -35,12 +35,12 @@ export const about = [
 export const experience = [
   {
     role: 'Full-Stack Engineer',
-    company: 'Haven Ecosystems Inc.',
+    company: 'Privacy-tech startup',
     context: 'The Hunter Hub · Calgary, AB',
     period: 'Aug 2026 — present',
     type: 'Full-time',
     summary:
-      'Designed and built the Node.js backend architecture for Haven, a privacy-first signal routing platform.',
+      'Designed and built the Node.js backend architecture for a privacy-first signal routing platform.',
     points: [
       'Designed and implemented the PostgreSQL schema from conceptual ERD through physical DDL, including encrypted document storage.',
       'Built a cross-pollination rules engine — trigger events, density rankings and partner sequences — to route member readiness signals.',
@@ -99,7 +99,7 @@ export const education = [
     courses: ['Software Architecture', 'Database Systems', 'Big Data Analytics'],
   },
   {
-    degree: 'BSc (Hons) Computer Science — First Class Honours',
+    degree: 'BSc (Hons) Computer Science',
     school: 'Aston University, Birmingham',
     period: '2025',
     location: 'United Kingdom',

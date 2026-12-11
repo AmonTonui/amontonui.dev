@@ -106,11 +106,11 @@ import { person, stats } from '../data/profile'
 }
 
 .hero__name {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(3.1rem, 10.5vw, 7rem);
-  line-height: .92;
-  letter-spacing: -.035em;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3rem, 10vw, 6.6rem);
+  line-height: .95;
+  letter-spacing: -.045em;
   margin-bottom: 14px;
 }
 .hero__title {
@@ -175,7 +175,8 @@ import { person, stats } from '../data/profile'
   padding: 18px 18px 16px;
 }
 .stat__v {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  font-weight: 800;
   font-size: 2rem;
   line-height: 1;
   color: var(--accent);

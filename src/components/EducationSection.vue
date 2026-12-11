@@ -66,8 +66,8 @@ import { education } from '../data/profile'
   margin-bottom: 8px;
 }
 .node__degree {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 800;
   font-size: clamp(1.25rem, 2.6vw, 1.7rem);
   letter-spacing: -.015em;
   line-height: 1.15;

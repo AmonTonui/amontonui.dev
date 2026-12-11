@@ -7,41 +7,43 @@
 
 :root {
   /* Surfaces */
-  --bg:            #fbfaf8;
-  --bg-sunk:       #f3f1ed;
-  --surface:       #ffffff;
-  --surface-2:     #f7f5f2;
-  --line:          #e3dfd8;
-  --line-strong:   #cdc7bc;
+  --bg:            #faf6ee;
+  --bg-sunk:       #efe7d8;
+  --surface:       #fffdf8;
+  --surface-2:     #f4ecdd;
+  --line:          #e1d6c2;
+  --line-strong:   #c6b89d;
 
-  /* Ink */
-  --ink:           #16161a;
-  --ink-2:         #45454e;
-  --ink-3:         #74747f;
+  /* Ink — warm near-black, not blue-black */
+  --ink:           #1b1813;
+  --ink-2:         #4b443a;
+  --ink-3:         #7d7466;
 
   /* Lattice accents — the SOM gradient */
-  --a0: #2f6fed;  /* deep valley   */
-  --a1: #1f9d8f;  /* shallow       */
-  --a2: #7b61d9;  /* ridge-adjacent*/
-  --a3: #c2410c;  /* ridge         */
-  --a4: #b8255f;  /* peak          */
-  --a5: #0f766e;  /* basin         */
+  --a0: #2b5fd0;  /* deep valley   */
+  --a1: #16867a;  /* shallow       */
+  --a2: #6b51c9;  /* ridge-adjacent*/
+  --a3: #b23c09;  /* ridge         */
+  --a4: #a81f55;  /* peak          */
+  --a5: #0c6a62;  /* basin         */
 
   --accent:        var(--a0);
   --accent-soft:   color-mix(in oklab, var(--a0) 12%, transparent);
 
   /* Lattice canvas */
-  --cell:          #bdb6a8;
-  --cell-lit:      #2f6fed;
+  --cell:          #c7b99f;
+  --cell-lit:      #2b5fd0;
   --cell-alpha:    0.8;
 
   --radius:        14px;
   --radius-lg:     22px;
-  --shadow:        0 1px 2px rgba(20,20,26,.05), 0 8px 24px -12px rgba(20,20,26,.18);
-  --shadow-lift:   0 2px 4px rgba(20,20,26,.06), 0 24px 48px -20px rgba(20,20,26,.28);
+  --shadow:        0 1px 2px rgba(60,46,24,.06), 0 8px 24px -12px rgba(60,46,24,.20);
+  --shadow-lift:   0 2px 4px rgba(60,46,24,.08), 0 24px 48px -20px rgba(60,46,24,.30);
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-serif: 'Instrument Serif', ui-serif, Georgia, 'Times New Roman', serif;
+  /* Quicksand carries the body copy; Nunito's heavy weights carry headings.
+     Both are geometric and round-terminalled, so they share a skeleton. */
+  --font-sans: 'Quicksand', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, sans-serif;
+  --font-display: 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --maxw: 1080px;
@@ -136,6 +138,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-weight: 500;
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -173,14 +176,14 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 
 .h2 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(2rem, 4.6vw, 3.1rem);
-  line-height: 1.08;
-  letter-spacing: -.02em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.95rem, 4.4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -.03em;
 }
 
-.lede { color: var(--ink-2); font-size: 1.0625rem; max-width: 62ch; }
+.lede { color: var(--ink-2); font-size: 1.0625rem; line-height: 1.65; max-width: 62ch; }
 
 /* --- Reveal-on-scroll ----------------------------------------------------- */
 .reveal {

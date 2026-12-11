@@ -101,7 +101,8 @@ function toggle(i) {
 
 .role__title { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .role__r {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  font-weight: 800;
   font-size: clamp(1.25rem, 2.6vw, 1.7rem);
   line-height: 1.15;
   letter-spacing: -.015em;

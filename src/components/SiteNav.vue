@@ -120,7 +120,8 @@ onBeforeUnmount(() => {
 .mark { display: flex; align-items: center; gap: 9px; margin-right: auto; }
 .mark__glyph { color: var(--accent); display: flex; }
 .mark__name {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  font-weight: 800;
   font-size: 1.12rem;
   letter-spacing: -.01em;
 }
