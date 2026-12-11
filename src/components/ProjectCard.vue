@@ -49,7 +49,7 @@ defineProps({
           </svg>
         </a>
       </div>
-      <div class="card__metric">
+      <div v-if="project.metric" class="card__metric">
         <strong>{{ project.metric.value }}</strong>
         <span>{{ project.metric.label }}</span>
       </div>

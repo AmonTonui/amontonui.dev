@@ -4,11 +4,11 @@ import { about, person } from '../data/profile'
 </script>
 
 <template>
-  <section id="about" class="section section--sunk about">
+  <section id="about" class="section about">
     <div class="shell about__in">
       <div class="about__text">
         <p class="eyebrow reveal">About</p>
-        <h2 class="h2 reveal">Evidence first,<br />then build it properly.</h2>
+        <h2 class="h2 reveal">Architecture first,<br />evidence always.</h2>
         <p v-for="(p, i) in about" :key="i" class="about__p reveal">{{ p }}</p>
 
         <a :href="`mailto:${person.email}`" class="about__link reveal">

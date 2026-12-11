@@ -3,8 +3,8 @@ import { onMounted, onBeforeUnmount, ref } from 'vue'
 import { person } from '../data/profile'
 
 const links = [
-  { id: 'experience', label: 'Experience' },
   { id: 'work', label: 'Work' },
+  { id: 'experience', label: 'Experience' },
   { id: 'about', label: 'About' },
   { id: 'education', label: 'Education' },
   { id: 'skills', label: 'Skills' },

@@ -3,7 +3,7 @@ import { skills } from '../data/profile'
 </script>
 
 <template>
-  <section id="skills" class="section section--sunk">
+  <section id="skills" class="section">
     <div class="shell">
       <p class="eyebrow reveal">Toolkit</p>
       <h2 class="h2 reveal">What I reach for.</h2>

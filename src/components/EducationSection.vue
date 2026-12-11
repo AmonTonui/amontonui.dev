@@ -3,7 +3,7 @@ import { education } from '../data/profile'
 </script>
 
 <template>
-  <section id="education" class="section">
+  <section id="education" class="section section--sunk">
     <div class="shell">
       <p class="eyebrow reveal">Education</p>
       <h2 class="h2 reveal">Where the foundations came from.</h2>

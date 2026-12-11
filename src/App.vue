@@ -39,8 +39,8 @@ onBeforeUnmount(() => obs?.disconnect())
   <SiteNav />
   <main>
     <HeroSection />
-    <ExperienceSection />
     <ProjectsSection />
+    <ExperienceSection />
     <AboutSection />
     <EducationSection />
     <SkillsSection />
