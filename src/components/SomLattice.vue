@@ -106,7 +106,7 @@ function frame(t) {
     const e = c.energy
     const rr = r * (0.34 + e * 0.5)
 
-    ctx.globalAlpha = (0.1 + e * 0.9) * maxAlpha * props.calm
+    ctx.globalAlpha = (0.2 + e * 0.8) * maxAlpha * props.calm
     hexPath(c.x, c.y, rr)
 
     if (e > 0.45) {

@@ -31,9 +31,9 @@
   --accent-soft:   color-mix(in oklab, var(--a0) 12%, transparent);
 
   /* Lattice canvas */
-  --cell:          #d9d4ca;
+  --cell:          #bdb6a8;
   --cell-lit:      #2f6fed;
-  --cell-alpha:    0.55;
+  --cell-alpha:    0.8;
 
   --radius:        14px;
   --radius-lg:     22px;

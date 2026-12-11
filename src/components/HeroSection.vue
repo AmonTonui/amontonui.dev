@@ -17,7 +17,7 @@ import { person, stats } from '../data/profile'
       </p>
 
       <h1 class="hero__name">{{ person.name }}</h1>
-      <p class="hero__title">{{ person.title }}</p>
+      <p class="hero__title"><span class="hero__rule" aria-hidden="true" /><span>{{ person.title }}</span></p>
       <p class="hero__tagline">{{ person.tagline }}</p>
 
       <div class="hero__cta">
@@ -75,10 +75,11 @@ import { person, stats } from '../data/profile'
 
 .hero__status {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 9px;
   font-family: var(--font-mono);
   font-size: .72rem;
+  text-align: left;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--ink-2);
@@ -90,6 +91,9 @@ import { person, stats } from '../data/profile'
   margin-bottom: 26px;
 }
 .pulse {
+  flex: none;
+  align-self: flex-start;
+  margin-top: .42em;
   width: 7px; height: 7px;
   border-radius: 50%;
   background: var(--a1);
@@ -114,14 +118,13 @@ import { person, stats } from '../data/profile'
   color: var(--ink);
   margin-bottom: 20px;
 }
-.hero__title::before {
-  content: '';
-  display: inline-block;
+.hero__title { display: flex; align-items: baseline; gap: 12px; }
+.hero__rule {
+  flex: none;
   width: 26px;
   height: 1.5px;
   background: var(--accent);
-  vertical-align: middle;
-  margin-right: 12px;
+  transform: translateY(-5px);
 }
 .hero__tagline {
   color: var(--ink-2);
