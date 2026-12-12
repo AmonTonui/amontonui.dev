@@ -124,7 +124,7 @@ export const projects = [
     summary:
       'Can demographics alone explain how a constituency votes? This project maps 2021 UK Census data — age, education level, household overcrowding — into a 2D topological lattice and overlays election results to see which clusters belong to which party.',
     contribution:
-      'Sole author across 26 commits and 12 notebooks. I followed CRISP-DM end to end: merging and restructuring three census datasets, engineering demographic features, tuning sigma, learning rate and iteration count with Bayesian optimization, and combining the U-Matrix and P-Matrix into a U*-Matrix so cluster boundaries could actually be read.',
+      'Sole author, start to finish. I followed CRISP-DM end to end: merging and restructuring three census datasets, engineering demographic features, tuning sigma, learning rate and iteration count with Bayesian optimization, and combining the U-Matrix and P-Matrix into a U*-Matrix so cluster boundaries could actually be read.',
     stack: ['Python', 'MiniSom', 'scikit-learn', 'Bayesian Optimization', 'pandas', 'Jupyter'],
     highlights: [
       '100% cluster purity linking younger (16–24) populations to Labour strongholds',

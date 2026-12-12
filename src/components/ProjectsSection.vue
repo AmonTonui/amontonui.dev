@@ -1,10 +1,6 @@
 <script setup>
-import { computed } from 'vue'
 import ProjectCard from './ProjectCard.vue'
 import { projects } from '../data/profile'
-
-const featured = computed(() => projects.filter((p) => p.featured))
-const rest = computed(() => projects.filter((p) => !p.featured))
 </script>
 
 <template>
@@ -17,29 +13,23 @@ const rest = computed(() => projects.filter((p) => !p.featured))
         to my own commit history. Nothing here is a tutorial build.
       </p>
 
-      <div class="grid grid--featured">
+      <div class="stack">
         <ProjectCard
-          v-for="p in featured"
+          v-for="(p, i) in projects"
           :key="p.id"
           :project="p"
-          featured
+          :reverse="i % 2 === 1"
           class="reveal"
         />
-      </div>
-
-      <p class="eyebrow reveal" style="margin-top:72px">Also shipped</p>
-      <div class="grid grid--rest">
-        <ProjectCard v-for="p in rest" :key="p.id" :project="p" class="reveal" />
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.grid { display: grid; gap: 20px; }
-.grid--featured { margin-top: 44px; }
-.grid--rest {
-  margin-top: 28px;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+.stack {
+  display: grid;
+  gap: clamp(56px, 8vw, 104px);
+  margin-top: 52px;
 }
 </style>

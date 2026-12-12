@@ -1,38 +1,42 @@
 <script setup>
+import ProjectVisual from './ProjectVisual.vue'
+
 defineProps({
   project: { type: Object, required: true },
-  featured: { type: Boolean, default: false },
+  reverse: { type: Boolean, default: false },
 })
 </script>
 
 <template>
-  <article class="card" :class="{ 'card--featured': featured }" :style="{ '--c': `var(--a${project.accent})` }">
-    <div class="card__rail" aria-hidden="true" />
+  <article
+    class="card"
+    :class="{ 'card--rev': reverse }"
+    :style="{ '--c': `var(--a${project.accent})` }"
+  >
+    <ProjectVisual :kind="project.id" class="card__vis" />
 
-    <header class="card__head">
+    <div class="card__body">
       <div class="card__meta">
         <span class="card__kind">{{ project.kind }}</span>
         <span class="card__year">{{ project.year }}</span>
       </div>
+
       <h3 class="card__name">{{ project.name }}</h3>
-    </header>
+      <p class="card__summary">{{ project.summary }}</p>
 
-    <p class="card__summary">{{ project.summary }}</p>
+      <div class="card__mine">
+        <span class="card__mine-label">What I built</span>
+        <p>{{ project.contribution }}</p>
+      </div>
 
-    <div class="card__mine">
-      <span class="card__mine-label">What I built</span>
-      <p>{{ project.contribution }}</p>
-    </div>
+      <ul v-if="project.highlights.length" class="card__highlights">
+        <li v-for="h in project.highlights" :key="h">{{ h }}</li>
+      </ul>
 
-    <ul v-if="featured && project.highlights.length" class="card__highlights">
-      <li v-for="h in project.highlights" :key="h">{{ h }}</li>
-    </ul>
+      <div class="chip-row card__stack">
+        <span v-for="s in project.stack" :key="s" class="chip">{{ s }}</span>
+      </div>
 
-    <div class="chip-row card__stack">
-      <span v-for="s in project.stack" :key="s" class="chip">{{ s }}</span>
-    </div>
-
-    <footer class="card__foot">
       <div class="card__links">
         <a
           v-for="l in project.links"
@@ -49,53 +53,31 @@ defineProps({
           </svg>
         </a>
       </div>
-      <div v-if="project.metric" class="card__metric">
-        <strong>{{ project.metric.value }}</strong>
-        <span>{{ project.metric.label }}</span>
-      </div>
-    </footer>
+    </div>
   </article>
 </template>
 
 <style scoped>
 .card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: clamp(22px, 3vw, 34px);
-  overflow: hidden;
-  transition: transform .35s cubic-bezier(.22,.61,.36,1), box-shadow .35s ease, border-color .35s ease;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(22px, 4vw, 54px);
 }
-.card:hover {
-  transform: translateY(-3px);
+.card--rev .card__vis { order: 2; }
+
+.card__vis {
+  aspect-ratio: 16 / 10;
+  /* Drops the diagram to the baseline of the title, past the meta line. */
+  margin-top: 30px;
+  transition: transform .4s cubic-bezier(.22,.61,.36,1), box-shadow .4s ease;
+}
+.card:hover .card__vis {
+  transform: translateY(-4px);
   box-shadow: var(--shadow-lift);
-  border-color: color-mix(in oklab, var(--c) 40%, var(--line));
 }
-.card__rail {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 3px;
-  background: linear-gradient(180deg, var(--c), transparent 85%);
-  opacity: .85;
-}
-/* A soft wash of the project's accent in the top corner. */
-.card::after {
-  content: '';
-  position: absolute;
-  top: -70px; right: -70px;
-  width: 200px; height: 200px;
-  border-radius: 50%;
-  background: var(--c);
-  opacity: .07;
-  filter: blur(26px);
-  pointer-events: none;
-  transition: opacity .35s ease;
-}
-.card:hover::after { opacity: .14; }
+
+.card__body { min-width: 0; }
 
 .card__meta {
   display: flex;
@@ -115,16 +97,16 @@ defineProps({
   font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: -.025em;
-  line-height: 1.1;
-  font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+  line-height: 1.12;
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
 }
-.card--featured .card__name { font-size: clamp(1.6rem, 3.4vw, 2.5rem); }
 
-.card__summary { color: var(--ink-2); font-size: .95rem; }
+.card__summary { color: var(--ink-2); font-size: .95rem; margin-top: 12px; }
 
 .card__mine {
   border-left: 2px solid color-mix(in oklab, var(--c) 45%, transparent);
   padding: 2px 0 2px 16px;
+  margin-top: 18px;
 }
 .card__mine-label {
   display: block;
@@ -142,6 +124,7 @@ defineProps({
   padding: 0;
   display: grid;
   gap: 8px;
+  margin-top: 18px;
 }
 .card__highlights li {
   position: relative;
@@ -160,24 +143,15 @@ defineProps({
   transform: rotate(45deg);
 }
 
-.card__stack { margin-top: auto; }
+.card__stack { margin-top: 20px; }
 
-.card__foot {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-}
-.card__links { display: flex; flex-wrap: wrap; gap: 8px; }
+.card__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .plink {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-size: .82rem;
-  font-weight: 500;
+  font-weight: 600;
   padding: 7px 13px;
   border-radius: 8px;
   border: 1px solid var(--line);
@@ -192,19 +166,10 @@ defineProps({
 }
 .plink--primary:hover { background: color-mix(in oklab, var(--c) 20%, transparent); color: var(--c); }
 
-.card__metric { text-align: right; line-height: 1.15; }
-.card__metric strong {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.5rem;
-  color: var(--c);
-}
-.card__metric span {
-  font-family: var(--font-mono);
-  font-size: .64rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--ink-3);
+@media (max-width: 860px) {
+  .card { grid-template-columns: 1fr; gap: 22px; }
+  /* The diagram always leads on narrow screens, whatever the desktop order. */
+  .card--rev .card__vis { order: 0; }
+  .card__vis { margin-top: 0; }
 }
 </style>
